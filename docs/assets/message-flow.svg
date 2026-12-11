@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" width="1000" height="360" role="img" aria-label="How a message travels: sender, server instance A, MongoDB, Redis pub/sub, server instance B, receiver">
+  <defs>
+    <style>
+      text { font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+      .box { fill: #111a2e; stroke: #2563eb; stroke-width: 1.5; }
+      .store { fill: #0f2a2f; stroke: #06b6d4; stroke-width: 1.5; }
+      .label { fill: #e2e8f0; font-size: 15px; font-weight: 600; }
+      .sub { fill: #94a3b8; font-size: 12px; }
+      .step { fill: #93c5fd; font-size: 12px; }
+      .wire { stroke: #334155; stroke-width: 2; fill: none; stroke-dasharray: 6 6; }
+    </style>
+    <path id="p1" d="M 150 120 L 330 120"/>
+    <path id="p2" d="M 400 160 L 400 250"/>
+    <path id="p3" d="M 470 120 L 530 120"/>
+    <path id="p4" d="M 670 120 L 730 120"/>
+    <path id="pBack" d="M 330 135 L 150 135"/>
+  </defs>
+
+  <rect width="1000" height="360" rx="20" fill="#0b1120"/>
+  <text x="30" y="40" fill="#ffffff" font-size="20" font-weight="700">How a message travels</text>
+  <text x="30" y="62" class="sub">Saved first, then fanned out to every server instance through Redis</text>
+
+  <!-- wires -->
+  <use href="#p1" class="wire"/>
+  <use href="#p2" class="wire"/>
+  <use href="#p3" class="wire"/>
+  <use href="#p4" class="wire"/>
+  <path d="M 800 160 L 800 210 L 870 210" class="wire"/>
+
+  <!-- nodes -->
+  <rect x="30" y="90" width="120" height="70" rx="14" class="box"/>
+  <text x="90" y="120" text-anchor="middle" class="label">Sender</text>
+  <text x="90" y="140" text-anchor="middle" class="sub">browser</text>
+
+  <rect x="330" y="90" width="140" height="70" rx="14" class="box"/>
+  <text x="400" y="120" text-anchor="middle" class="label">Instance A</text>
+  <text x="400" y="140" text-anchor="middle" class="sub">Next.js + Socket.IO</text>
+
+  <rect x="330" y="250" width="140" height="70" rx="14" class="store"/>
+  <text x="400" y="280" text-anchor="middle" class="label">MongoDB</text>
+  <text x="400" y="300" text-anchor="middle" class="sub">source of truth</text>
+
+  <rect x="530" y="90" width="140" height="70" rx="14" class="store"/>
+  <text x="600" y="120" text-anchor="middle" class="label">Redis</text>
+  <text x="600" y="140" text-anchor="middle" class="sub">pub/sub adapter</text>
+
+  <rect x="730" y="90" width="140" height="70" rx="14" class="box"/>
+  <text x="800" y="120" text-anchor="middle" class="label">Instance B</text>
+  <text x="800" y="140" text-anchor="middle" class="sub">Next.js + Socket.IO</text>
+
+  <rect x="870" y="180" width="110" height="60" rx="14" class="box"/>
+  <text x="925" y="208" text-anchor="middle" class="label">Receiver</text>
+  <text x="925" y="226" text-anchor="middle" class="sub">browser</text>
+
+  <!-- step labels -->
+  <text x="240" y="108" text-anchor="middle" class="step">① message_send</text>
+  <text x="410" y="210" class="step">② save (transaction)</text>
+  <text x="240" y="155" text-anchor="middle" class="step">③ ack ✓</text>
+  <text x="500" y="108" text-anchor="middle" class="step">④ publish</text>
+  <text x="700" y="108" text-anchor="middle" class="step">⑤</text>
+  <text x="820" y="228" class="step">⑥ message_new</text>
+
+  <!-- moving packets (12 s loop) -->
+  <circle r="7" fill="#3b82f6">
+    <animateMotion dur="12s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.12;1" calcMode="linear" path="M 150 120 L 330 120"/>
+    <animate attributeName="opacity" calcMode="discrete" dur="12s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.12;0.13;1"/>
+  </circle>
+  <circle r="7" fill="#06b6d4" opacity="0">
+    <animateMotion dur="12s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.13;0.25;1" calcMode="linear" path="M 400 160 L 400 250"/>
+    <animate attributeName="opacity" calcMode="discrete" dur="12s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.13;0.25;0.26;1"/>
+  </circle>
+  <circle r="7" fill="#22c55e" opacity="0">
+    <animateMotion dur="12s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.27;0.4;1" calcMode="linear" path="M 330 135 L 150 135"/>
+    <animate attributeName="opacity" calcMode="discrete" dur="12s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.27;0.4;0.41;1"/>
+  </circle>
+  <circle r="7" fill="#3b82f6" opacity="0">
+    <animateMotion dur="12s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.42;0.55;1" calcMode="linear" path="M 470 120 L 530 120"/>
+    <animate attributeName="opacity" calcMode="discrete" dur="12s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.42;0.55;0.56;1"/>
+  </circle>
+  <circle r="7" fill="#3b82f6" opacity="0">
+    <animateMotion dur="12s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.57;0.7;1" calcMode="linear" path="M 670 120 L 730 120"/>
+    <animate attributeName="opacity" calcMode="discrete" dur="12s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.57;0.7;0.71;1"/>
+  </circle>
+  <circle r="7" fill="#3b82f6" opacity="0">
+    <animateMotion dur="12s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.72;0.88;1" calcMode="linear" path="M 800 160 L 800 210 L 870 210"/>
+    <animate attributeName="opacity" calcMode="discrete" dur="12s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.72;0.88;0.89;1"/>
+  </circle>
+
+  <!-- receiver glow when delivered -->
+  <rect x="870" y="180" width="110" height="60" rx="14" fill="none" stroke="#22c55e" stroke-width="3" opacity="0">
+    <animate attributeName="opacity" calcMode="discrete" dur="12s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0;0.88;0.9;0.98;1"/>
+  </rect>
+</svg>

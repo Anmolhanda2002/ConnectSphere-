@@ -1,0 +1,305 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * ConnectSphere design tokens
+ * ===========================
+ * All colours, radii and shadows are CSS custom properties defined here.
+ * Components use the Tailwind utilities generated from them (bg-primary,
+ * text-muted-foreground, bg-bubble-outgoing, ...) and never hard-code colours.
+ *
+ * Layers
+ *   1. Brand palette  (--brand-*)            raw colours, never used directly by components
+ *   2. Semantic tokens (--background, ...)   shadcn/ui-compatible names
+ *   3. Product tokens  (--bubble-*, ...)      chat-specific roles
+ *
+ * Themes: `.dark` on <html> switches the semantic layer. `data-accent` on
+ * <html> swaps the primary colour (user-selectable in Settings).
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-heading: var(--font-sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-bubble-outgoing: var(--bubble-outgoing);
+  --color-bubble-outgoing-foreground: var(--bubble-outgoing-foreground);
+  --color-bubble-incoming: var(--bubble-incoming);
+  --color-bubble-incoming-foreground: var(--bubble-incoming-foreground);
+  --color-presence-online: var(--presence-online);
+  --color-presence-away: var(--presence-away);
+  --color-presence-offline: var(--presence-offline);
+  --color-receipt-read: var(--receipt-read);
+  --color-composer: var(--composer);
+  --color-chat-canvas: var(--chat-canvas);
+  --color-avatar-1: var(--avatar-1);
+  --color-avatar-2: var(--avatar-2);
+  --color-avatar-3: var(--avatar-3);
+  --color-avatar-4: var(--avatar-4);
+  --color-avatar-5: var(--avatar-5);
+  --color-avatar-6: var(--avatar-6);
+  --color-avatar-7: var(--avatar-7);
+  --color-avatar-8: var(--avatar-8);
+  --color-call-surface: var(--call-surface);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-bubble: var(--bubble-radius);
+
+  --shadow-soft: var(--elevation-1);
+  --shadow-raised: var(--elevation-2);
+  --shadow-floating: var(--elevation-3);
+
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* 1. Brand palette ------------------------------------------------------- */
+:root {
+  --brand-blue: #2563eb;
+  --brand-blue-bright: #3b82f6;
+  --brand-navy: #0f172a;
+  --brand-cyan: #06b6d4;
+  --brand-cloud: #f8fafc;
+  --brand-ink: #0b1120;
+  --brand-white: #ffffff;
+  --brand-mist: #e2e8f0;
+
+  --radius: 0.75rem;
+  --bubble-radius: 1.125rem;
+}
+
+/* 2 + 3. Light theme ------------------------------------------------------ */
+:root {
+  color-scheme: light;
+
+  --background: var(--brand-cloud);
+  --foreground: var(--brand-navy);
+  --surface: var(--brand-white);
+  --surface-raised: var(--brand-white);
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+
+  --primary: var(--brand-blue);
+  --primary-foreground: var(--brand-white);
+  --secondary: #f1f5f9;
+  --secondary-foreground: var(--brand-navy);
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  /* shadcn "accent" = subtle hover/selection surface */
+  --accent: #eef4ff;
+  --accent-foreground: #1e3a8a;
+  /* brand accent (cyan) for highlights, read receipts, focus glows */
+  --highlight: var(--brand-cyan);
+  --highlight-foreground: #083344;
+  --destructive: #dc2626;
+  --success: #16a34a;
+  --success-foreground: var(--brand-white);
+  --warning: #d97706;
+
+  --border: var(--brand-mist);
+  --input: #cbd5e1;
+  --ring: color-mix(in oklab, var(--primary) 60%, transparent);
+
+  --sidebar: var(--brand-white);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+
+  --bubble-outgoing: var(--primary);
+  --bubble-outgoing-foreground: var(--primary-foreground);
+  --bubble-incoming: var(--surface);
+  --bubble-incoming-foreground: var(--foreground);
+  --presence-online: #22c55e;
+  --presence-away: #f59e0b;
+  --presence-offline: #94a3b8;
+  --receipt-read: var(--brand-cyan);
+  --composer: var(--surface);
+  --chat-canvas: #f1f5f9;
+
+  /* Avatar / sender-name palette (readable on both themes) */
+  --avatar-1: #2563eb;
+  --avatar-2: #0891b2;
+  --avatar-3: #7c3aed;
+  --avatar-4: #db2777;
+  --avatar-5: #ea580c;
+  --avatar-6: #16a34a;
+  --avatar-7: #ca8a04;
+  --avatar-8: #4f46e5;
+  --call-surface: #0b1120;
+
+  --chart-1: var(--brand-blue);
+  --chart-2: var(--brand-cyan);
+  --chart-3: #8b5cf6;
+  --chart-4: #f59e0b;
+  --chart-5: #10b981;
+
+  --elevation-1: 0 1px 2px rgb(15 23 42 / 0.06), 0 1px 1px rgb(15 23 42 / 0.04);
+  --elevation-2: 0 4px 12px -2px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.06);
+  --elevation-3: 0 20px 40px -12px rgb(15 23 42 / 0.18), 0 8px 16px -8px rgb(15 23 42 / 0.1);
+}
+
+/* Dark theme -------------------------------------------------------------- */
+.dark {
+  color-scheme: dark;
+
+  --background: var(--brand-ink);
+  --foreground: #e2e8f0;
+  --surface: #111a2e;
+  --surface-raised: #16213a;
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface-raised);
+  --popover-foreground: var(--foreground);
+
+  --primary: var(--brand-blue-bright);
+  --primary-foreground: var(--brand-white);
+  --secondary: #1b2740;
+  --secondary-foreground: #e2e8f0;
+  --muted: #16213a;
+  --muted-foreground: #94a3b8;
+  --accent: #1a2a4a;
+  --accent-foreground: #dbeafe;
+  --highlight: #22d3ee;
+  --highlight-foreground: #042f3a;
+  --destructive: #f87171;
+  --success: #4ade80;
+  --success-foreground: #052e16;
+  --warning: #fbbf24;
+
+  --border: #1e293b;
+  --input: #2a3a55;
+
+  --sidebar: #0d1528;
+
+  --bubble-incoming: var(--surface-raised);
+  --presence-offline: #64748b;
+  --receipt-read: #22d3ee;
+  --composer: var(--surface);
+  --chat-canvas: #0d1528;
+  --avatar-1: #60a5fa;
+  --avatar-2: #22d3ee;
+  --avatar-3: #a78bfa;
+  --avatar-4: #f472b6;
+  --avatar-5: #fb923c;
+  --avatar-6: #4ade80;
+  --avatar-7: #facc15;
+  --avatar-8: #818cf8;
+
+  --elevation-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --elevation-2: 0 6px 16px -4px rgb(0 0 0 / 0.5);
+  --elevation-3: 0 24px 48px -12px rgb(0 0 0 / 0.65);
+}
+
+/* Accent presets (Settings → Appearance) ---------------------------------- */
+[data-accent="violet"] {
+  --primary: #7c3aed;
+}
+.dark[data-accent="violet"] {
+  --primary: #8b5cf6;
+}
+[data-accent="emerald"] {
+  --primary: #059669;
+}
+.dark[data-accent="emerald"] {
+  --primary: #10b981;
+}
+[data-accent="rose"] {
+  --primary: #e11d48;
+}
+.dark[data-accent="rose"] {
+  --primary: #f43f5e;
+}
+[data-accent="amber"] {
+  --primary: #b45309;
+}
+.dark[data-accent="amber"] {
+  --primary: #f59e0b;
+  --primary-foreground: #1c1917;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
